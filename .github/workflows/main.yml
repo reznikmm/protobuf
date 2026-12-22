@@ -27,5 +27,7 @@ jobs:
         run: alr -C protobuf build
       - name: Run tests
         run: alr -C protobuf exec make check
-      - name: Run demo
-        run: alr -C protobuf/demo run
+      - name: Run single-schema demo
+        run: alr -C protobuf/demo/01_basic run
+      - name: Run import demo
+        run: alr -C protobuf/demo/02_dependencies run
