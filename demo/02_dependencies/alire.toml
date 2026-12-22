@@ -1,5 +1,5 @@
 name = "demo"
-description = "A simple demo for Ada protobuf"
+description = "Incremental generation for imported protobuf schemas"
 version = "0.1.0-dev"
 
 authors = ["Max Reznik"]
@@ -26,6 +26,7 @@ command = ["make"]
 
 [[depends-on]]
 protobuf = "^1.0.0"
+make = ">=4.3"
 
 [[pins]]
-protobuf = { path='..' }
+protobuf = { path='../..' }

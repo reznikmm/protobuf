@@ -42,10 +42,12 @@ See more details in [Ada Generated Code](docs/generated_code.md) document.
 
 ### Demo
 
-A very simple demo could be found in `demo/` folder. To run it just execute:
+See the [examples](demo/README.md) for a single schema and for incremental
+generation with imported schemas.
 
 ```shell
-alr -C demo run
+alr -C demo/01_basic run
+alr -C demo/02_dependencies run
 ```
 
 ## Maintainer
