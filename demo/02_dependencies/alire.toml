@@ -5,7 +5,7 @@ version = "0.1.0-dev"
 authors = ["Max Reznik"]
 maintainers = ["Max Reznik <reznikmm@gmail.com>"]
 maintainers-logins = ["reznikmm"]
-licenses = "MIT"
+licenses = "BSD-3-Clause"
 website = ""
 tags = []
 

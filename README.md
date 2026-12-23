@@ -67,4 +67,4 @@ on [Patreon](https://www.patreon.com/ada_re).
 
 ## License
 
-[MIT](LICENSE) © Maxim Reznik
+[BSD-3-Clause](LICENSES/BSD-3-Clause.txt) © Maxim Reznik
