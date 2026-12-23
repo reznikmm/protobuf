@@ -11,13 +11,21 @@ if [ ! -f $PB_DIR/conformance/conformance.proto ] ; then
 fi
 
 if [ ! -f $PB_CACHE/conformance_test_runner ] ; then
-  (cd $PB_DIR; cmake . -Dprotobuf_BUILD_CONFORMANCE=ON && cmake --build .)
+  (
+    cd "$PB_DIR"
+    cmake . -Dprotobuf_BUILD_CONFORMANCE=ON
+    cmake --build . --target conformance_test_runner
+  )
 
-  mkdir -p $PB_CACHE
-  cp -v --no-dereference \
-    $PB_DIR/_deps/jsoncpp-build/src/lib_json/libjsoncpp.so* \
-    $PB_DIR/conformance_test_runner \
-    $PB_CACHE
+  mkdir -p "$PB_CACHE"
+  (
+    # JSONCpp may be linked statically or provided by the system.
+    shopt -s nullglob
+    cp -v --no-dereference \
+      "$PB_DIR"/_deps/jsoncpp-build/src/lib_json/libjsoncpp.so* \
+      "$PB_DIR/conformance_test_runner" \
+      "$PB_CACHE"
+  )
 fi
 
 for J in conformance/conformance.proto \
