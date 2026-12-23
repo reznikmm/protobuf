@@ -1,0 +1,9 @@
+syntax = "proto2";
+package Zigzag;
+
+message Sample {
+  required sint32 small = 1;
+  required sint64 large = 2;
+  repeated sint32 packed_small = 3 [packed = true];
+  repeated sint64 packed_large = 4 [packed = true];
+}

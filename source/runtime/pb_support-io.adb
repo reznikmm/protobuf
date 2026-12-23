@@ -31,6 +31,14 @@ package body PB_Support.IO is
    use type Ada.Streams.Stream_Element;
    use type Ada.Streams.Stream_Element_Count;
 
+   function Decoded_Zigzag
+     (Value : Interfaces.Unsigned_32) return Interfaces.Integer_32
+     with Inline;
+
+   function Decoded_Zigzag
+     (Value : Interfaces.Unsigned_64) return Interfaces.Integer_64
+     with Inline;
+
    type Stop_Stream is new Ada.Streams.Root_Stream_Type with record
       Left   : Ada.Streams.Stream_Element_Count;
       Parent : not null access Ada.Streams.Root_Stream_Type'Class;
@@ -999,6 +1007,44 @@ package body PB_Support.IO is
       end if;
    end Read_Varint;
 
+   --------------------
+   -- Decoded_Zigzag --
+   --------------------
+
+   function Decoded_Zigzag
+     (Value : Interfaces.Unsigned_32) return Interfaces.Integer_32
+   is
+      use type Interfaces.Unsigned_32;
+      Result_As_Unsigned : Interfaces.Unsigned_32 := Value;
+      Result             : Interfaces.Integer_32
+      with Address => Result_As_Unsigned'Address;
+   begin
+
+      Result_As_Unsigned :=
+        Interfaces.Shift_Right (Result_As_Unsigned, 1)
+        xor -(Result_As_Unsigned and 1);
+      return Result;
+   end Decoded_Zigzag;
+
+   --------------------
+   -- Decoded_Zigzag --
+   --------------------
+
+   function Decoded_Zigzag
+     (Value : Interfaces.Unsigned_64) return Interfaces.Integer_64
+   is
+      use type Interfaces.Unsigned_64;
+      Result_As_Unsigned : Interfaces.Unsigned_64 := Value;
+      Result             : Interfaces.Integer_64
+      with Address => Result_As_Unsigned'Address;
+   begin
+
+      Result_As_Unsigned :=
+        Interfaces.Shift_Right (Result_As_Unsigned, 1)
+        xor -(Result_As_Unsigned and 1);
+      return Result;
+   end Decoded_Zigzag;
+
    -----------------
    -- Read_Zigzag --
    -----------------
@@ -1008,17 +1054,10 @@ package body PB_Support.IO is
       Encoding : Wire_Type;
       Value    : out Interfaces.Integer_32)
    is
-      use type Interfaces.Integer_32;
-      use type Interfaces.Unsigned_32;
-
       Temp : Interfaces.Unsigned_32;
    begin
       Read_Varint (Stream, Encoding, Temp);
-      Value := Interfaces.Integer_32 (Temp / 2);
-
-      if (Temp and 1) > 0 then
-         Value := -Value - 1;
-      end if;
+      Value := Decoded_Zigzag (Temp);
    end Read_Zigzag;
 
    -----------------
@@ -1030,17 +1069,10 @@ package body PB_Support.IO is
       Encoding : Wire_Type;
       Value    : out Interfaces.Integer_64)
    is
-      use type Interfaces.Integer_64;
-      use type Interfaces.Unsigned_64;
-
       Temp : Interfaces.Unsigned_64;
    begin
-      Read_Varint (Stream, Encoding, Temp);     
-      Value := Interfaces.Integer_64 (Temp / 2);
-
-      if (Temp and 1) > 0 then
-         Value := -Value - 1;
-      end if;
+      Read_Varint (Stream, Encoding, Temp);
+      Value := Decoded_Zigzag (Temp);
    end Read_Zigzag;
 
    ------------------------
@@ -1061,7 +1093,6 @@ package body PB_Support.IO is
          end;
       elsif Encoding = Length_Delimited then
          declare
-            use type Interfaces.Integer_32;
             use type Interfaces.Unsigned_32;
 
             Item  : Interfaces.Unsigned_32 := 0;
@@ -1082,12 +1113,7 @@ package body PB_Support.IO is
                Shift := Shift + 7;
 
                if (J and 16#80#) = 0 then
-                  if (Item and 1) = 0 then
-                     Value.Append (Interfaces.Integer_32 (Item / 2));
-                  else
-                     Value.Append (-Interfaces.Integer_32 (Item / 2) - 1);
-                  end if;
-
+                  Value.Append (Decoded_Zigzag (Item));
                   Item := 0;
                   Shift := 0;
                end if;
@@ -1115,7 +1141,6 @@ package body PB_Support.IO is
          end;
       elsif Encoding = Length_Delimited then
          declare
-            use type Interfaces.Integer_64;
             use type Interfaces.Unsigned_64;
 
             Item  : Interfaces.Unsigned_64 := 0;
@@ -1136,12 +1161,7 @@ package body PB_Support.IO is
                Shift := Shift + 7;
 
                if (J and 16#80#) = 0 then
-                  if (Item and 1) = 0 then
-                     Value.Append (Interfaces.Integer_64 (Item / 2));
-                  else
-                     Value.Append (-Interfaces.Integer_64 (Item / 2) - 1);
-                  end if;
-
+                  Value.Append (Decoded_Zigzag (Item));
                   Item := 0;
                   Shift := 0;
                end if;
