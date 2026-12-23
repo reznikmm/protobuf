@@ -27,6 +27,8 @@ command = ["make"]
 [[depends-on]]
 protobuf = "^1.0.0"
 make = ">=4.3"
+# Matreshka 18.1.0 fails during its post-fetch make reconfig step.
+matreshka_league = ">=21.0.0"
 
 [[pins]]
 protobuf = { path='../..' }
