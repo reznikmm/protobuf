@@ -6,7 +6,7 @@ Version:    1.1.0
 Release:    git%{?dist}
 Summary:    An Ada Google Buffers implementation
 Group:      Development/Libraries
-License:    MIT
+License:    BSD-3-Clause
 URL:        https://github.com/reznikmm/protobuf
 ### Direct download is not available
 Source0:    protobuf.tar.gz
@@ -35,7 +35,7 @@ This project includes a plugin for `protoc` tool.
 
 %package %{name}-runtime
 Summary:    Runtime library for Ada Protobuf
-License:    MIT
+License:    BSD-3-Clause
 Group:      System Environment/Libraries
 
 %description %{name}-runtime
@@ -44,7 +44,7 @@ and routines.
 
 %package %{name}-runtime-devel
 Summary:    Runtime library for Ada Protobuf
-License:    MIT
+License:    BSD-3-Clause
 Group:      Development/Libraries
 Requires:   %{name}-runtime%{?_isa} = %{version}-%{release}
 Requires:   fedora-gnat-project-common  >= 2
@@ -75,11 +75,12 @@ make install DESTDIR=%{buildroot} LIBDIR=%{_libdir} PREFIX=%{_prefix} GPRDIR=%{_
 %postun   -p /sbin/ldconfig
 
 %files
-%doc LICENSE
+%license LICENSES/BSD-3-Clause.txt
 %{_bindir}/protoc-gen-ada
 
 %files %{name}-runtime
 %dir %{_libdir}/%{name}
+%license LICENSES/BSD-3-Clause.txt
 %{_libdir}/%{name}/libadapbrt.so.%{version}-git
 %{_libdir}/libadapbrt.so.%{version}-git
 

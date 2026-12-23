@@ -4,7 +4,7 @@ version = "1.1.0-git"
 
 website = "https://github.com/reznikmm/protobuf"
 authors = ["Max Reznik"]
-licenses = "MIT"
+licenses = "BSD-3-Clause"
 maintainers = ["Max Reznik <reznikmm@gmail.com>"]
 maintainers-logins = ["reznikmm"]
 project-files = ["../../gnat/protobuf_runtime.gpr"]
